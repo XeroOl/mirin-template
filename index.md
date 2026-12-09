@@ -53,6 +53,7 @@ It is is designed to make easing as simple as possible, while remaining incredib
 * shaders
 * extra players
 * [drawfuncs](docs/drawfuncs.md)
+* [polygons](docs/polygons.md)
 * actors
 * [list of mods](docs/mods.md)
 
