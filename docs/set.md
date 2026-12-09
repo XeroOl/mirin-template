@@ -31,3 +31,26 @@ set {
 }
 ```
 The `set` function can also be [player specific](players.md).
+
+# Acc
+```lua
+add {beat, percent, mod}
+```
+The `add` function works like `set`, except it is relative. The `acc` function will add to the old value of the mod instead of overriding the old value of the mod with a new value. So, for example, if a mod is currently at `200`, and an `acc` runs with the value of `100`, the result would be `300`.
+
+Arguments:
+
+| -------------- | ---------- |
+| `beat: number` | The song beat when the mod applies. |
+| `percent: number` | The target amount to set the mod to. |
+| `mod: string` | The mod to apply. |
+
+Example:
+```lua
+set {10, 100, 'drunk'}
+acc {14, -200, 'drunk'}
+
+-- Playfields will have -100 drunk at this point
+```
+
+`acc` can also be [player specific](players.md).

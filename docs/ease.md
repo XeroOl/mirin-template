@@ -52,7 +52,10 @@ Arguments:
 
 Example:
 ```lua
-add {1, 2, inExpo, 360, 'rotationz'}
+ease {2, 2, inOutCubic, 45, 'rotationz'}
+add {4, 2, inExpo, 360, 'rotationz'}
+
+-- Playfields will land back on 45 degrees
 ```
 
 `add` can also be [player specific](players.md).
