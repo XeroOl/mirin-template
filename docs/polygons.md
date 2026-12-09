@@ -298,7 +298,7 @@ my_polygon:SetVertexTexCoord(2, 1, 1)
 my_polygon:SetVertexTexCoord(3, 0, 1)
 ```
 
-Note: Try to stay within the [0, 1] range for UVs as they do not loop over. Going outside of this range may show hardware-dependant artifacts or garbage!
+Note: Try to stay within the [0, 1] range for UVs as they do not loop over. Going outside of this range may show hardware-dependent artifacts or garbage!
 
 ## SetVertexColor
 ```lua
@@ -333,7 +333,7 @@ for i = 0, wheel_points - 1 do
     -- For triangles, we'll set points in groups of three.
     -- It's much, much harder and impractical to do it in two loops!
 
-    -- Each triangle is worth 3 vertices
+    -- Every 3 vertices form a triangle
     local group = i * 3
 
     -- Start at the center
@@ -399,7 +399,7 @@ for i = 0, wheel_points - 1 do
 end
 ```
 
-Note: There exists a method `SetVertexNormal`. However, it is completely useless as NotITG does not feature anything that uses them.
+Note: There exists a method `SetVertexNormal`. However, it is completely useless as NotITG does not feature anything that uses normals.
 
 # Using AFTs on Polygons
 
@@ -420,8 +420,8 @@ function poly_npot(val)
     return out
 end
 
--- Dividing width and height by their poly_npot counterpart
--- will give us a multiplier that gets rid of the empty space.
+-- Dividing width and height by their poly_npot counterpart will
+-- give us a multiplier that stretches the AFT to fill the empty space
 local umult = dw/poly_npot(dw)
 local vmult = dh/poly_npot(dh)
 ```
@@ -457,17 +457,9 @@ my_polygon:SetVertexTexCoord(
     vmult  -- Same with vmult!
 )
 
-my_polygon:SetVertexTexCoord(
-    2,
-    umult,
-    0
-)
-
-my_polygon:SetVertexTexCoord(
-    3,
-    0,
-    0
-)
+-- And so on and so forth
+my_polygon:SetVertexTexCoord(2, umult, 0)
+my_polygon:SetVertexTexCoord(3, 0, 0)
 ```
 
 # Animating Polygons
@@ -578,4 +570,4 @@ ease {16, 2, outCubic, 10, 'linewavyperiod'}
 # Optimization
 Making more advanced polygons, especially animated ones, it's important to note that polygons can get VERY laggy VERY fast as calculations skyrocket. When you're done with your polygon, you should try to cut down on calculations and unnecessary effects as much as possible.
 
-A good example at the basic level is what is done in the previous section; leave functions and variables that never change outside of the loop! **You should also be putting values you use multiple times in variables.** At a higher level, you'd want to consider pre-calculating things in arrays, or calculating things every beat instead of frame.
+A good example at the basic level is what is done in the previous section; leave functions and variables that never change outside of the loop! **You should also be putting values you use multiple times in variables.** At a higher level, you'd want to consider pre-calculating things in arrays, or calculating things every beat instead of frame. But generally, if some aspect of your polygon never changes over time, do not put it in an animation loop. This also applies to [`drawfunc`](drawfuncs.md)s too!
