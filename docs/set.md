@@ -34,9 +34,9 @@ The `set` function can also be [player specific](players.md).
 
 # Acc
 ```lua
-add {beat, percent, mod}
+acc {beat, percent, mod}
 ```
-The `add` function works like `set`, except it is relative. The `acc` function will add to the old value of the mod instead of overriding the old value of the mod with a new value. So, for example, if a mod is currently at `200`, and an `acc` runs with the value of `100`, the result would be `300`.
+The `acc` function works like `set`, except it is relative. The `acc` function will add to the old value of the mod instead of overriding the old value of the mod with a new value. So, for example, if a mod is currently at `200`, and an `acc` runs with the value of `100`, the result would be `300`.
 
 Arguments:
 
