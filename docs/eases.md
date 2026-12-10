@@ -75,7 +75,7 @@ ease {8, 4, customEase, 200, 'drunk'}
 
 local function stepOutCubic(t)
     -- Snap outCubic to lowest multiple of 1/8
-    return floor(outCubic(t)*8)/8
+    return math.floor(outCubic(t)*8)/8
 end
 
 ease {16, 2, stepOutCubic, 100, 'invert'}
