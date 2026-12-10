@@ -62,6 +62,25 @@ Here's the list of parameterized eases, with the default parameters.
 * outBack:params(1.70158)
 * inOutBack:params(1.70158)
 
+You can also combine and make your own eases by composing. For example, in your mods.lua:
+
+```lua
+local function customEase(t)
+    -- Run outCubic through inverse
+    return inverse(outCubic(t))
+end
+
+-- Use as such
+ease {8, 4, customEase, 200, 'drunk'}
+
+local function stepOutCubic(t)
+    -- Snap outCubic to lowest multiple of 1/8
+    return floor(outCubic(t)*8)/8
+end
+
+ease {16, 2, stepOutCubic, 100, 'invert'}
+```
+
 Here is a plot of each ease
 
 instant
