@@ -43,6 +43,16 @@ Arguments:
 
 The `perframe` function runs the function on every single frame starting at the `beat`. It lasts for `len` beats. The inner function is given the current beat, and also the [poptions](#poptions) table which can be used to read/write the state of the mods.
 
+```lua
+perframe {0, 64, function(b, p)
+	for pn = 1, 2 do
+		p[pn].rotationz = math.sin(b)*10
+	end
+end}
+```
+
+In this example, both players will slowly rotate back and forth.
+
 # Func Ease
 ```lua
 func_ease {beat, len, ease_fn, function(p)}
