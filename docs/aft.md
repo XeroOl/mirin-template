@@ -4,29 +4,11 @@ title: AFTs | The Mirin Template
 [Back to main page](..)
 # AFT (ActorFrameTexture)
 
-ActorFrameTexture (AFT) is an Actor which captures the layers beneath it (drawn before it), and puts the result into a texture.
+An ActorFrameTexture (AFT) is an Actor which captures the layers beneath it (drawn before it), and puts the result into a texture.
 
-Example of setting up an AFT layer:
+Example of setting up an AFT, starting with your layout.xml:
 ```xml
-<Mods LoadCommand = "%xero(function(self)
-	-- judgment / combo proxies
-	for pn = 1, 2 do
-		setupJudgeProxy(PJ[pn], P[pn]:GetChild('Judgment'), pn)
-		setupJudgeProxy(PC[pn], P[pn]:GetChild('Combo'), pn)
-	end
-	-- player proxies
-	for pn = 1, #PP do
-		PP[pn]:SetTarget(P[pn])
-		P[pn]:hidden(1)
-	end
-	-- your code goes here here:
-	sprite(mysprite) -- set up the sprite
-	aft(myaft) -- set up the aft
-	mysprite:SetTexture(myaft:GetTexture()) -- set up the texture
-	
-end)"
-Type = "ActorFrame"
-><children>
+<Layer Type = "ActorFrame" ><children>
 	<Layer Type = "Sprite" Name = "mysprite" />
 	<Layer Type = "ActorProxy" Name = "PC[1]" />
 	<Layer Type = "ActorProxy" Name = "PC[2]" />
@@ -35,6 +17,96 @@ Type = "ActorFrame"
 	<Layer Type = "ActorProxy" Name = "PP[1]" />
 	<Layer Type = "ActorProxy" Name = "PP[2]" />
 	<Layer Type = "ActorFrameTexture" Name = "myaft" />
-</children></Mods>
+</children></Layer>
 ```
-From here, try moving / rotating `mysprite`, or place the AFT and Sprite at different positions in the scene.
+
+And in your mods.lua:
+
+```lua
+aft(myaft) -- Setup aft
+sprite(mysprite) -- Setup sprite
+
+-- Apply AFT to our sprite
+mysprite:SetTexture(myaft:GetTexture())
+```
+
+Since we placed our AFT at the end of our layout.xml and the sprite at the bottom, the AFT will capture its own texture along with everything else above it. This causes everything inside our AFT-Sprite sandwich to have a trailing effect as shown in the image below. This is what we call a "recursive AFT."
+
+<img src = "afts/afts.jpg"/>
+
+From here, you can move around or modify your Sprite by small amounts for interesting effects. For example, you could do one of these:
+
+```lua
+mysprite:diffusealpha(0.99) -- Trails fade away
+
+mysprite:x(scx - 1) -- Trails move to the left
+
+mysprite:zoom(0.99) -- Trails collapse towards the center
+```
+
+---
+
+Along with recursive AFTs, you can also make non-recursive AFTs. You do this by placing your sprite *after* your AFT in your layout.xml, like so:
+
+```xml
+<Layer Type = "ActorFrame" Name = "MainFrame"><children>
+	<!-- players, combos, judgments, your stuff here -->
+
+	<Layer Type = "ActorFrameTexture" Name = "myaft" />
+	<Layer Type = "Sprite" Name = "mysprite" />
+</children></Layer>
+```
+
+In this case, `mysprite` acts as a duplicate of the screen you can move around and manipulate. This is usually what modders use to pulse the screen to the beat!
+
+<img src = "afts/nonrecursiveaft.jpg"/>
+
+You may notice the glaring issue of our actual Actors still beneath our non-recursive AFT. This is easily fixed by adding a black screen in-between your AFT and Sprite blocking out the real Actors. The cleanest way to do it is as such:
+
+```xml
+<Layer Type = "ActorFrame" Name = "MainFrame"><children>
+	<!-- players, combos, judgments, your stuff here -->
+
+	<Layer Type = "ActorFrameTexture" Name = "myaft" />
+	<Layer Type = "Quad" OnCommand = "stretchto,0,0,SCREEN_WIDTH,SCREEN_HEIGHT;diffuse,0,0,0,1" />
+	<Layer Type = "Sprite" Name = "mysprite" />
+</children></Layer>
+```
+
+*What is that we added?* A Quad is simply a 1x1 pixel white square. When it is loaded, it is stretched to occupy the entire screen. Then, using `diffuse`, it is colored black. This simple `OnCommand` gives us a nice single line solution. You can give it a `Name` if you want to modify it in your mods.lua.
+
+Underneath the hood, the AFT is still capturing everything below it and tossing it over the black screen and into our Sprite.
+
+From this point on, it's recommended to use [`definemod`](definemod.md) to allow manipulating the screen with [`ease`](ease.md) and [`set`](set.md). Here's a simple example:
+
+```lua
+definemod {'screenzoom', 'screenrot', function(sz, sr)
+	mysprite:zoom(sz/100) -- Divide by 100 for mod amount consistency
+	mysprite:rotationz(sr)
+end}
+
+-- Make sure our screen defaults to 100% zoom
+setdefault {100, 'screenzoom'}
+
+-- Pulse the screen every beat from 64-128 (inclusive)
+for i = 64, 128 do
+	add {i, 2, flip(outCubic), 10, 'screenzoom'}
+end
+
+-- Bob the screen as well
+for i = 64, 126, 2 do
+	-- Rotate to the right
+	add {i, 1, bounce, 10, 'screenrot'}
+	
+	-- Then rotate to the left
+	add {i + 1, 1, bounce, -10, 'screenrot'}
+end
+```
+
+Using [`func`](func.md), you can also do `my_aft:hidden(1)` to freeze the screen and `my_aft:hidden(0)` to unfreeze it. When AFTs are hidden, they stop updating their texture.
+
+---
+
+Note: It's important to note that effects that use recursive AFTs are **frame-rate dependant**. With varying hardware, everyone will see different results. To make everything the same for everyone, you should cap the framerate of your AFTs.
+
+The best way to do this is using the LimitAFT plugin. See [here](https://github.com/XeroOl/notitg-mirin-plugins/tree/master) and scroll down for instructions.
