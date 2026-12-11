@@ -5,7 +5,10 @@ title: Mods List | The Mirin Template
 # Mod List
 Here is a list of mods that are useful for making modfiles. There may be some missing mods or duplicates or aliases, but the list is relatively complete.
 
-Mods that have column-specific variants are indicated with a `*`. To use them in modding, add the column number (0 indexed) to the end of the mod name. For instance, `arrowpath2` would be arrowpath on the "up" column.
+Mods that have column-specific variants are indicated with a `*`. To use them in modding, add the column number (0 indexed) to the end of the mod name. For instance, `arrowpath2` would be arrowpath on the "up" column (assuming the game mode is `dance`).
+
+Mods that have ONLY column-specific variants are indicated with a `!`. For example, `centeredcol` will not work but `centeredcol1` will work, applying centered to the down arrow.
+
 ```
 xmod
 cmod
@@ -29,9 +32,9 @@ tanexpandsize
 tanexpandperiod
 
 *arrowpath
-arrowpathgirth
-arrowpathwidth
-arrowpathsize
+*arrowpathgirth
+*arrowpathwidth
+*arrowpathsize
 
 arrowpathgrain
 arrowpathdrawsize/arrowpathdrawsizefront
@@ -87,14 +90,14 @@ spiralzoffset
 *beatyoffset
 *beatymult
 *beatysize
-*beatcapy
+*beatycap/beatcapy
 
 *beatz
 *beatzperiod
 *beatzoffset
 *beatzmult
 *beatzsize
-*beatcapz
+*beatzcap/*beatcapz
 
 *tipsy
 *tipsyoffset
@@ -116,6 +119,9 @@ attenuateoffset
 
 attenuatex
 attenuatexoffset
+
+attenuatey
+attenuateyoffset
 
 attenuatez
 attenuatezoffset
@@ -300,19 +306,21 @@ blind
 halgun/noholdjudge
 disablemines
 
-centered
-centered2
+centered/!centeredcol/*converge
+centered2/*centeredpath
 
 split
 cross
 alternate
 *reverse
-reversetype
+reversetype/unboundedreverse
 
 *hidenoteflash/*hidenoteflashes
 *hidenotepress/*manualnoteflash
 hideholds/holdstealth
 hidemines/minestealth
+*tapstealth/hidetaps
+*holdheadstealth/hideholdheads
 
 invert
 flip
@@ -332,9 +340,17 @@ longholds
 *holdgirth
 *holdtiny
 
-orient
-noreorient
-orientoffset
+orient/orientz
+noreorient/noreorientz
+orientoffset/orientzoffset
+
+orientx
+noreorientx
+orientxoffset
+
+orienty
+noreorienty
+orientyoffset
 
 *gayholds
 hide
@@ -417,6 +433,8 @@ zbuffer
 sinclip
 cosclip
 tanclip
+
+cosecant/cosec
 
 *movex
 *movey
