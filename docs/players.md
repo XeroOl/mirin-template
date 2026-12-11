@@ -3,7 +3,6 @@ title: Players | The Mirin Template
 ---
 [Back to main page](..)
 # Player Specific Mods
-* This section is not done. Ask for @XeroOl in the [NotITG Discord](https://uksrt.heysora.net/discord).
 `set`, `ease`, and `add` all can take in an optional argument called `plr`.
 It can be passed in by setting a global, or by adding a key to the table. If `plr` is a number, then the mods will only apply to the specified player. If `plr` is a table, then the mods will only apply to the specified players. If not provided, `plr` will default to `{1, 2}`, which means that mods affect both players by default.
 
@@ -29,16 +28,32 @@ ease {10, 2, outExpo, 100, 'drunk', plr = {1, 3, 5}}
 ```
 
 # Extra Players
-## How to enable extra players
-Although the game only goes up to 2 players, NotITG internally has 8 players. By default, these players are hidden, and in a special sleeping mode. To turn them on, run the `SetAwake` method, and pass in `true`. They can be disabled again with `SetAwake(false)`.
+While we can only ever play with up to two, NotITG internally has eight players that we can access and use for more complicated player-specific effects. To add one of these players, simply add another `PP[pn]` ActorProxy, incrementing the number up to 8.
 
-Example:
-```lua
--- awaken P3
-P3:SetAwake(true)
--- show P3
-P3:hidden(0)
+```xml
+<Layer Type = "ActorFrame"><children>	
+    <!-- You start with these -->
+	<Layer Type = "ActorProxy" Name = "PP[1]" />
+	<Layer Type = "ActorProxy" Name = "PP[2]" />
+	
+    <!-- Add another one. You can't go beyond PP[8] -->
+    <Layer Type = "ActorProxy" Name = "PP[3]" />
+</children></Layer>
 ```
 
-## How to set up extra player proxies
-I'm too lazy to actually look at mods.xml and figure out how it works, so do it yourself, thanks in advance.
+With this code, player 3 is now visible in your file. But there's a bit more setup we need to do in our mods.lua as the extra players are deactivated by default, plus adding the player also adds an extra set of judgments.
+
+```lua
+-- Activate the player
+P3:SetAwake(true)
+
+-- Hide the extra judgement and combo
+P3:GetChild('Judgment'):hidden(1)
+P3:GetChild('Combo'):hidden(1)
+
+-- Mirror inputs from player 1 to this player
+-- Watch out, this is zero-indexed!
+P3:SetInputPlayer(0)
+```
+
+If you're introducing your extra player later in your modchart, it is recommended to hide it with `PP[3]:hidden(1)` and use [`func`](func.md) to unhide it when it is actually used. This can save on a lot of resources!

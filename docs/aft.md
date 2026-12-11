@@ -73,7 +73,7 @@ You may notice the glaring issue of our actual Actors still beneath our non-recu
 </children></Layer>
 ```
 
-*What is that we added?* A Quad is simply a 1x1 pixel white square. When it is loaded, it is stretched to occupy the entire screen. Then, using `diffuse`, it is colored black. This simple `OnCommand` gives us a nice single line solution. You can give it a `Name` if you want to modify it in your mods.lua.
+*What is that we added?* A Quad is simply a 1x1 pixel white square. Due to our `OnCommand`, when our Quad is loaded it is stretched to occupy the entire screen. Then using `diffuse`, it is colored black. This simple `OnCommand` gives us a nice single line solution. You can give it a `Name` if you want to modify it in your mods.lua.
 
 Underneath the hood, the AFT is still capturing everything below it and tossing it over the black screen and into our Sprite.
 

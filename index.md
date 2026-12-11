@@ -51,7 +51,7 @@ It is is designed to make easing as simple as possible, while remaining incredib
 * [splines](docs/splines.md)
 * [AFTs](docs/aft.md)
 * shaders
-* extra players
+* [extra players](docs/players.md#extra-players)
 * [drawfuncs](docs/drawfuncs.md)
 * [polygons](docs/polygons.md)
 * actors
