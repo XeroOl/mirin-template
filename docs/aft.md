@@ -30,7 +30,7 @@ sprite(mysprite) -- Setup sprite
 mysprite:SetTexture(myaft:GetTexture())
 ```
 
-Since we placed our AFT at the end of our layout.xml and the sprite at the bottom, the AFT will capture its own texture along with everything else above it. This causes everything inside our AFT-Sprite sandwich to have a trailing effect as shown in the image below. This is what we call a "recursive AFT."
+Since we placed our AFT at the end of our layout.xml and the sprite at the bottom, the AFT will capture its own texture along with everything else above it. This causes everything inside our AFT-Sprite sandwich to have a trailing effect as shown in the image below. This way of using AFTs is what we call a "recursive AFT."
 
 <img src = "afts/afts.jpg"/>
 
