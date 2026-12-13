@@ -6,6 +6,8 @@ title: AFTs | The Mirin Template
 
 An ActorFrameTexture (AFT) is an Actor which captures the layers beneath it (drawn before it), and puts the result into a texture.
 
+Note: Socially speaking, when we refer to AFTs we also generally refer to the Sprite that inhibits the texture.
+
 Example of setting up an AFT, starting with your layout.xml:
 ```xml
 <Layer Type = "ActorFrame" ><children>
@@ -68,12 +70,12 @@ You may notice the glaring issue of our actual Actors still beneath our non-recu
 	<!-- players, combos, judgments, your stuff here -->
 
 	<Layer Type = "ActorFrameTexture" Name = "myaft" />
-	<Layer Type = "Quad" OnCommand = "stretchto,0,0,SCREEN_WIDTH,SCREEN_HEIGHT;diffuse,0,0,0,1" />
+	<Layer Type = "Quad" InitCommand = "stretchto,0,0,SCREEN_WIDTH,SCREEN_HEIGHT;diffuse,0,0,0,1" />
 	<Layer Type = "Sprite" Name = "mysprite" />
 </children></Layer>
 ```
 
-*What is that we added?* A Quad is simply a 1x1 pixel white square. Due to our `OnCommand`, when our Quad is loaded it is stretched to occupy the entire screen. Then using `diffuse`, it is colored black. This simple `OnCommand` gives us a nice single line solution. You can give it a `Name` if you want to modify it in your mods.lua.
+*What is that we added?* A Quad is simply a 1x1 pixel white square. Due to our `InitCommand`, when our Quad is loaded it is stretched to occupy the entire screen. Then using `diffuse`, it is colored black. This simple `InitCommand` gives us a nice single line solution. You can give it a `Name` if you want to modify it in your mods.lua.
 
 Underneath the hood, the AFT is still capturing everything below it and tossing it over the black screen and into our Sprite.
 
@@ -110,3 +112,39 @@ Using [`func`](func.md), you can also do `my_aft:hidden(1)` to freeze the screen
 Note: It's important to note that effects that use recursive AFTs are **frame-rate dependant**. With varying hardware, everyone will see different results. To make everything the same for everyone, you should cap the framerate of your AFTs.
 
 The best way to do this is using the LimitAFT plugin. See [here](https://github.com/XeroOl/notitg-mirin-plugins/tree/master) and scroll down for instructions.
+
+# Transparent AFTs
+While normal AFTs capture everything below, they do not capture transparency. Instead, you have to set up a Transparent AFT. With multiple actors, only the transparency of what actor was drawn last is considered. 
+
+*Warning! This type of AFT does not work on Linux operating systems, as of NotITG v4.9.1.*
+
+To set one up, start with your layout.xml:
+```xml
+<Layer Type = "ActorFrame" ><children>
+	<Layer Type = "Quad" InitCommand="blend,noeffect;clearbuffer,1" />
+	<Layer Type = "ActorProxy" Name = "PC[1]" />
+	<Layer Type = "ActorProxy" Name = "PC[2]" />
+	<Layer Type = "ActorProxy" Name = "PJ[1]" />
+	<Layer Type = "ActorProxy" Name = "PJ[2]" />
+	<Layer Type = "ActorProxy" Name = "PP[1]" />
+	<Layer Type = "ActorProxy" Name = "PP[2]" />
+	<Layer Type = "ActorFrameTexture" Name = "myaft" />
+	<Layer Type = "Sprite" Name = "mysprite" />
+</children></Layer>
+```
+
+Now, in mods.lua:
+
+```lua
+aft(myaft)
+-- EnableAlphaBuffer is actually what allows the
+-- AFT to capture transparency. Then we have to recreate it
+myaft:EnableAlphaBuffer(true):Recreate()
+
+sprite(mysprite)
+mysprite:SetTexture(myaft:GetTexture())
+```
+
+With this set up, whatever is in-between `myaft` and our `Quad` will get captured on a fully transparent background. Our `Quad` is what the fully transparent background is; `blend,noeffect` makes it invisible, and `clearbuffer,1` is what tells our AFT to be transparent when it captures this `Quad`. (If you use `diffusealpha,0` or `hidden,1` instead of `blend,noeffect`, then the `clearbuffer,1` won't actually run. NotITG doesn't run the code of Actors that are hidden, but the `noeffect` blend mode doesn't count as hidden.)
+
+A good example of when to use transparent AFTs is either for making a shader or Actor method affect only your arrows, or using them for saving resources. While `ActorProxy`s (clones of your players) can be quite resource-intensive if you draw a lot of them using a [draw function](drawfuncs.md) due to all the vertices, replacing them with a transparent AFT of a single `ActorProxy` will cut down the load and make your file perform better. However, since AFTs are 2D textures, you will lose out on depth when it comes to transformations.
