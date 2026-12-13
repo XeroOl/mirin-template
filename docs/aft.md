@@ -145,6 +145,10 @@ sprite(mysprite)
 mysprite:SetTexture(myaft:GetTexture())
 ```
 
-With this set up, whatever is in-between `myaft` and our `Quad` will get captured on a fully transparent background. Our `Quad` is what the fully transparent background is; `blend,noeffect` makes it invisible, and `clearbuffer,1` is what tells our AFT to be transparent when it captures this `Quad`. (If you use `diffusealpha,0` or `hidden,1` instead of `blend,noeffect`, then the `clearbuffer,1` won't actually run. NotITG doesn't run the code of Actors that are hidden, but the `noeffect` blend mode doesn't count as hidden.)
+With this set up, whatever is in-between `myaft` and our `Quad` will get captured on a fully transparent background. Our `Quad` is what the fully transparent background is; `blend,noeffect` makes it invisible, and `clearbuffer,1` erases everything below it, including the black screen. (If you use `diffusealpha,0` or `hidden,1` instead of `blend,noeffect`, then the `clearbuffer,1` won't actually run. NotITG doesn't run the code of Actors that are hidden, but the `noeffect` blend mode doesn't count as hidden.)
 
 A good example of when to use transparent AFTs is either for making a shader or Actor method affect only your arrows, or using them for saving resources. While `ActorProxy`s (clones of your players) can be quite resource-intensive if you draw a lot of them using a [draw function](drawfuncs.md) due to all the vertices, replacing them with a transparent AFT of a single `ActorProxy` will cut down the load and make your file perform better. However, since AFTs are 2D textures, you will lose out on depth when it comes to transformations.
+
+Here's a comparison of a transparent AFT capturing our players versus a regular one, placing both of our sprites above the ITG2 background image, and tinting them yellow.
+
+<img src = "afts/transafts.jpg" />
