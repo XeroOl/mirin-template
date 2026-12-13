@@ -7,13 +7,13 @@ Here is a list of mods that are useful for making modfiles. There may be some mi
 
 Mods that have column-specific variants are indicated with a `*`. To use them in modding, add the column number (0 indexed) to the end of the mod name. For instance, `arrowpath2` would be arrowpath on the "up" column (assuming the game mode is `dance`).
 
-Mods that have ONLY column-specific variants are indicated with a `!`. For example, `centeredcol` will not work but `centeredcol1` will work, applying centered to the down arrow.
+Mods that have ONLY column-specific variants are indicated with a `!`. For example, `centeredcol` will not work but `centeredcol1` will work, applying centered to the "down" column.
 
 ```
 xmod
 cmod
 
-*scrollspeedmult
+*scrollspeedmult/*plannedomspeed
 
 *brake
 *boost
@@ -40,7 +40,7 @@ arrowpathgrain
 arrowpathdrawsize/arrowpathdrawsizefront
 arrowpathdrawsizeback
 
-grain
+grain/granulate
 drawsize/drawsizefront
 drawsizeback
 
@@ -317,10 +317,10 @@ reversetype/unboundedreverse
 
 *hidenoteflash/*hidenoteflashes
 *hidenotepress/*manualnoteflash
-hideholds/holdstealth
+*hideholds/*holdstealth
 hidemines/minestealth
-*tapstealth/hidetaps
-*holdheadstealth/hideholdheads
+*tapstealth/*hidetaps
+*holdheadstealth/*hideholdheads
 
 invert
 flip
@@ -333,12 +333,10 @@ mini
 approachtype
 
 dizzyholds
-holdtype
-spiralholds
+holdtype/spiralholds
 *straightholds
 longholds
-*holdgirth
-*holdtiny
+*holdgirth/*holdtiny
 
 orient/orientz
 noreorient/noreorientz
@@ -357,7 +355,7 @@ hide
 arrowcull
 holdcull
 
-glitchytan
+glitchytan/cosecant/cosec
 
 globalmodtimeroffset
 modtimeroffset
@@ -393,9 +391,13 @@ confusionz
 stealthpastreceptors
 stealthtype
 
-stealthglowred
-stealthglowgreen
-stealthglowblue
+stealthred/stealthr
+stealthgreen/stealthg
+stealthblue/stealthb
+
+stealthglowred/stealthgr
+stealthglowgreen/stealthgg
+stealthglowblue/stealthgb
 
 blink
 blinkred
@@ -428,13 +430,11 @@ vanish
 vanishoffset
 vanishsize
 
-zbuffer
+zbuffer/ztest
 
 sinclip
 cosclip
 tanclip
-
-cosecant/cosec
 
 *movex
 *movey
@@ -455,4 +455,37 @@ zoom
 
 skewx
 skewy
+
+*texturefilteroff
+```
+
+The mods below aren't recommended for usage in actual modcharts. Use cautiously.
+
+```
+judgescale/timing
+
+-- These are overshadowed by rotationx --
+distant
+space
+overhead
+incoming
+hallway
+
+-- These will ruin your chart
+randomize
+randomizeoffset
+randomizespeed
+randomvanish
+randomvanishoffset
+
+passmark
+addscore
+subtractscore
+averagescore
+```
+
+The mods below do not currently work as of NotITG v4.9.1.
+
+```
+*receptorzbuffer
 ```
